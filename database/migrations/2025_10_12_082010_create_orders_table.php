@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id()->comment('注文ID');
             $table->integer('before_tax_purchase_price')->comment('税抜購入価格');
             $table->integer('purchase_price')->comment('税込購入価格');
-            $table->integer('purchase_price')->comment('税込購入価格');
             $table->string('post_code', 20)->comment('郵便番号');
             $table->string('order_address', 255)->comment('配送先住所');
             $table->string('family_name', 50)->comment('姓');
