@@ -18,7 +18,7 @@ class CartsTableSeeder extends Seeder
         // データを登録する
         DB::table('carts')->insert([
             [
-                'cart_quantity' => 1,
+                'carts_quantity' => 1,
                 'item_id' => '1',
                 'item_option_id' => '1',
                 'user_id' => '1',

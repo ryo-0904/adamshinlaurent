@@ -13,10 +13,10 @@ class OrderStatusesTableSeeder extends Seeder
     public function run(): void
     {
         // データを一度クリアする
-        DB::table('order_statuses')->truncate();
+        DB::table('orders_statuses')->truncate();
         
         // データを登録する
-        DB::table('order_statuses')->insert([
+        DB::table('orders_statuses')->insert([
             ['name' => '注文中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
             ['name' => '発送準備中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
             ['name' => '発送中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
