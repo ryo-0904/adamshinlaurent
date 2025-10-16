@@ -17,11 +17,11 @@ class ItemSizesTableSeeder extends Seeder
 
         // データを登録する
         DB::table('item_sizes')->insert([
-            ['name' => 'S','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'M','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'L','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'XL','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Free','is_valid' => true, 'created_at' => now(), 'updated_at' => now()]
+            ['id' => '1','name' => 'S','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '2','name' => 'M','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '3','name' => 'L','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '4','name' => 'XL','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '5','name' => 'Free','is_valid' => true, 'created_at' => now(), 'updated_at' => now()]
         ]);
     }
 }

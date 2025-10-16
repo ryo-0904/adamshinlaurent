@@ -17,11 +17,11 @@ class OrderStatusesTableSeeder extends Seeder
         
         // データを登録する
         DB::table('orders_statuses')->insert([
-            ['name' => '注文中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => '発送準備中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => '発送中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => '発送完了','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'キャンセル','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '1','name' => '注文中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '2','name' => '発送準備中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '3','name' => '発送中','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '4','name' => '発送完了','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['id' => '5','name' => 'キャンセル','is_valid' => true, 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

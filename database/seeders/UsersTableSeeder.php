@@ -20,6 +20,7 @@ class UsersTableSeeder extends Seeder
         // データを登録する
         DB::table('users')->insert([
             [
+                'id' => '1',
                 'family_name' => '山田',
                 'first_name' => '太郎',
                 'email' => 'y.taro@sample.com',
@@ -31,6 +32,7 @@ class UsersTableSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
+                'id' => '2',
                 'family_name' => '鈴木',
                 'first_name' => '二郎',
                 'email' => 'j.suzuki@sample.com',
