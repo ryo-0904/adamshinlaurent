@@ -5,7 +5,7 @@
     <!-- ヘッダー左 -->
     <ul class="navbar-nav flex-row">
       <li class="nav-item mx-2">
-        <a class="nav-link active text-primary" href="#">注目アイテム</a>
+        <a class="nav-link " href="#">注目アイテム</a>
       </li>
       <li class="nav-item mx-2">
         <a class="nav-link" href="#">ウィメンズ</a>

@@ -24,7 +24,6 @@
 
     </div>
 
-    @include('layouts.ga')
 </footer>
 
 <!--scroll to top-->
