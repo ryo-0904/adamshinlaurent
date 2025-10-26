@@ -1,0 +1,18 @@
+
+.logo-img {
+  max-height: 40px;  /* デフォルトの高さ（調整可） */
+  height: auto;
+  width: auto;
+}
+
+@media (max-width: 1200px) { /* タブレット以下 */
+  .logo-img {
+    max-height: 20px;
+  }
+}
+
+@media (max-width: 575px) { /* スマホ */
+  .logo-img {
+    max-height: 20px;
+  }
+}
