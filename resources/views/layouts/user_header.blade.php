@@ -17,7 +17,7 @@
 
     <!-- ヘッダー中央 -->
     <a class="navbar-brand" href="/">
-        <img src="{{ asset('images/logo.png') }}" alt="{{config('app.name')}}">
+        <img src="{{ asset('images/logo_name.png') }}" alt="{{config('app.name')}}" class="img-fluid logo-img">
     </a>
 
     <!-- ヘッダー右 -->

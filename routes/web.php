@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\TopController;
+use App\Http\Controllers\Cms\TopController as CmsTopController;;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,10 +15,11 @@ use App\Http\Controllers\User\TopController;
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+Route::get('/test', function () {
+    return view('cms/top');
+});
 Route::get('/', [App\Http\Controllers\User\TopController::class, 'index'])->name('top');
+Route::get('/cms', [App\Http\Controllers\Cms\TopController::class, 'index'])->name('cms.top');
 
 Auth::routes();
 
