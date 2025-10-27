@@ -13,7 +13,7 @@ class ItemsController extends Controller
     {
         // ベースクエリ（表示可能な商品のみ）
         $query = Item::with(['images', 'category'])
-                     ->where('is_displayable', true);
+                     ->displayable();
         
         // カテゴリで絞り込み
         if ($request->filled('category')) {
