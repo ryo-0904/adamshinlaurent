@@ -13,7 +13,7 @@ class ItemsController extends Controller
     {
         // ベースクエリ（表示可能な商品のみ）
         $query = Item::with(['images', 'category'])
-                     ->displayable();
+            ->displayable();
         
         // カテゴリで絞り込み
         if ($request->filled('category')) {
@@ -40,5 +40,20 @@ class ItemsController extends Controller
         $items = $query->get();
 
         return view('user.items.index', compact('items'));
+    }
+    /**
+    * 商品詳細
+    */
+    public function show($id){
+        // 商品を取得（画像・カテゴリ・オプションを同時読み込み）
+        $item = Item::with(['images', 'category', 'options.color', 'options.size'])
+            ->displayable()
+            ->findOrFail($id);
+
+        // カラー・サイズを抽出（重複削除）
+        $colors = $item->options->pluck('color')->unique('id');
+        $sizes  = $item->options->pluck('size')->unique('id');
+
+        return view('user.items.show', compact('item', 'colors', 'sizes'));
     }
 }

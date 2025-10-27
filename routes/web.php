@@ -21,7 +21,10 @@ Route::get('/test', function () {
 });
 Route::get('/', [App\Http\Controllers\User\TopController::class, 'index'])->name('top');
 Route::get('/cms', [App\Http\Controllers\Cms\TopController::class, 'index'])->name('cms.top');
-Route::get('/items', [App\Http\Controllers\User\ItemsController::class, 'index'])->name('user.items.index');
+Route::prefix('items')->name('items.')->group(function () {
+    Route::get('/', [ItemsController::class, 'index'])->name('index');
+    Route::get('/{id}', [ItemsController::class, 'show'])->name('show');
+});
 
 
 Auth::routes();
