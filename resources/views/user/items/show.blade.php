@@ -41,9 +41,7 @@
           <select name="color_id" class="form-select">
             @forelse(($colors ?? []) as $color)
               <option value="{{ $color->id }}">{{ $color->name }}</option>
-            @empty
-              <option value="">選択してください</option>
-            @endforelse
+            @endforeach
           </select>
         </div>
 
@@ -56,9 +54,7 @@
           <select name="size_id" class="form-select">
             @forelse(($sizes ?? []) as $size)
               <option value="{{ $size->id }}">{{ $size->name }}</option>
-            @empty
-              <option value="">選択してください</option>
-            @endforelse
+            @endforeach
           </select>
         </div>
 
