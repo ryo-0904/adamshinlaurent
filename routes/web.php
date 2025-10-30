@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\TopController;
 use App\Http\Controllers\User\ItemsController;
 use App\Http\Controllers\Cms\TopController as CmsTopController;;
+use App\Http\Controllers\Cms\ItemsController as CmsItemsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,13 +18,21 @@ use App\Http\Controllers\Cms\TopController as CmsTopController;;
 */
 
 Route::get('/test', function () {
-    return view('user/items/index');
+    return view('cms/items/index');
 });
 Route::get('/', [App\Http\Controllers\User\TopController::class, 'index'])->name('top');
-Route::get('/cms', [App\Http\Controllers\Cms\TopController::class, 'index'])->name('cms.top');
 Route::prefix('items')->name('items.')->group(function () {
     Route::get('/', [ItemsController::class, 'index'])->name('index');
     Route::get('/{id}', [ItemsController::class, 'show'])->name('show');
+});
+
+Route::prefix('cms')->name('cms.')->group(function () {
+    Route::get('/', [CmsTopController::class, 'index'])->name('cms.top');
+    Route::prefix('items')->name('items.')->group(function () {
+        Route::get('/', [CmsItemsController::class, 'index'])->name('index');
+        Route::get('/{id}/edit', [CmsItemsController::class, 'edit'])->name('edit');
+        Route::delete('/{id}', [CmsItemsController::class, 'destroy'])->name('destroy');
+    });
 });
 
 
