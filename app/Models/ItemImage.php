@@ -11,8 +11,15 @@ class ItemImage extends Model
 
     protected $table = 'item_images';
 
+    protected $fillable = [
+        'item_id',
+        'image',
+        'image_alt',
+        'display_order',
+    ];
+
     public function item()
     {
-        return $this -> bilongsTo(Item::class, 'item_id');
+        return $this -> belongsTo(Item::class, 'item_id');
     }
 }

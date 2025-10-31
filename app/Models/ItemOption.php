@@ -13,12 +13,12 @@ class ItemOption extends Model
 
     public function color()
     {
-        return $this->belongsTo(ItemColors::class, 'color_id');
+        return $this->belongsTo(ItemColor::class, 'color_id');
     }
 
     public function size()
     {
-        return $this->belongsTo(ItemSizes::class, 'size_id');
+        return $this->belongsTo(ItemSize::class, 'size_id');
     }
 
     public function item()
