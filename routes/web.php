@@ -30,7 +30,10 @@ Route::prefix('cms')->name('cms.')->group(function () {
     Route::get('/', [CmsTopController::class, 'index'])->name('cms.top');
     Route::prefix('items')->name('items.')->group(function () {
         Route::get('/', [CmsItemsController::class, 'index'])->name('index');
+        Route::get('/create', [CmsItemsController::class, 'create'])->name('create');
+        Route::post('/', [CmsItemsController::class, 'store'])->name('store');
         Route::get('/{id}/edit', [CmsItemsController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [CmsItemsController::class, 'update'])->name('update');
         Route::delete('/{id}', [CmsItemsController::class, 'destroy'])->name('destroy');
     });
 });

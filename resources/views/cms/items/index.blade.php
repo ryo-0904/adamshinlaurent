@@ -22,7 +22,7 @@
             </select>
         </form>
     </div>
-        <a href="#" class="btn btn-primary btn-sm">
+        <a href="{{ route('cms.items.create') }}" class="btn btn-primary btn-sm">
             <i class="fa fa-plus me-1"></i> 新規登録
         </a>
     </div>
@@ -46,10 +46,10 @@
                         <td>{{ $item->name }}</td>
                         <td>{{ $item->category->name ?? '未分類' }}</td>
                         <td>
-                            <a href="#" class="btn btn-sm btn-primary">編集</a>
+                            <a href="{{ route('cms.items.edit', $item->id) }}" class="btn btn-sm btn-primary">編集</a>
                         </td>
                         <td>
-                            <form action="#" method="POST" onsubmit="return confirm('本当に削除しますか？');">
+                            <form action="{{ route('cms.items.destroy', $item->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-danger">削除</button>

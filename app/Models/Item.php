@@ -38,7 +38,6 @@ class Item extends Model
     protected $fillable = [
         'name',
         'sales_price',
-        'price',
         'before_tax_price',
         'published_date',
         'display_end_date',
