@@ -23,10 +23,11 @@ class ItemsEditRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'sales_price' => 'nullable|numeric|min:0',
-            'before_tax_price' => 'nullable|numeric|min:0',
+            'sales_price' => 'required|numeric|min:0',
+            'before_tax_price' => 'required|numeric|min:0',
             'category_id' => 'required|exists:item_categories,id',
-            'published_date' => 'nullable|date',
+            'item_sex' => 'required|in:mens,womens,unisex',
+            'published_date' => 'required|date',
             'display_end_date' => 'nullable|date|after_or_equal:published_date',
             'is_displayable' => 'boolean',
             'description' => 'nullable|string|max:5000',

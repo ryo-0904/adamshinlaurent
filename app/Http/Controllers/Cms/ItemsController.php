@@ -93,13 +93,40 @@ class ItemsController extends Controller
     // 更新処理
     public function update(ItemsEditRequest $request, $id)
     {
+        DB::beginTransaction();
 
-        $validated = $request->validated();
-        $item = Item::findOrFail($id);
-        $item->update($validated);
+        try {
+            $validated = $request->validated();
+            $item = Item::findOrFail($id);
+            $item->update($validated);
 
-        return redirect()->route('cms.items.index')->with('success', '商品を更新しました。');
+            // 新しい画像がアップロードされていた場合のみ処理
+            if ($request->hasFile('images')) {
+                foreach ($request->file('images') as $index => $imageFile) {
+                    $filename = time() . '_' . $index . '_' . $imageFile->getClientOriginalName();
+                    $imageFile->move(public_path('images'), $filename);
+
+                    ItemImage::create([
+                        'item_id' => $item->id,
+                        'image' => 'images/' . $filename,
+                        'image_alt' => $item->name,
+                        'display_order' => $index + 1,
+                    ]);
+                }
+            }
+
+            DB::commit();
+            return redirect()
+                ->route('cms.items.index')
+                ->with('success', '商品を更新しました。');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            report($e);
+            return back()->with('error', '更新中にエラーが発生しました。');
+        }
     }
+
 
     /**
      * 削除処理

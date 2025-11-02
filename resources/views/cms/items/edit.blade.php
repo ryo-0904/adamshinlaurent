@@ -39,6 +39,18 @@
       </div>
 
       <div class="row mb-3">
+        <label class="col-md-2 col-form-label">性別</label>
+        <div class="col-md-10">
+          <select name="item_sex" class="form-select">
+            <option value="">選択してください</option>
+            <option value="mens" {{ old('item_sex', $item->item_sex ?? '') == 'mens' ? 'selected' : '' }}>メンズ</option>
+            <option value="womens" {{ old('item_sex', $item->item_sex ?? '') == 'womens' ? 'selected' : '' }}>ウィメンズ</option>
+            <option value="unisex" {{ old('item_sex', $item->item_sex ?? '') == 'unisex' ? 'selected' : '' }}>ユニセックス</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
         <label class="col-md-2 col-form-label">販売価格（税込）</label>
         <div class="col-md-10">
           <input type="number" name="sales_price" value="{{ old('sales_price', $item->sales_price ?? '') }}" class="form-control">
@@ -85,35 +97,59 @@
 
       <div class="row mb-3">
         <label class="col-md-2 col-form-label">商品画像</label>
-
         <div class="col-md-10 d-flex flex-wrap align-items-center gap-3">
 
-          {{-- 登録済み画像の表示 --}}
-          @if(isset($item) && $item->images->count())
+          {{-- アップ済み画像のプレビュー表示 --}}
+          @if(!empty($item) && $item->images && $item->images->count())
             @foreach($item->images as $image)
-              <div class="position-relative bg-light border d-flex justify-content-center align-items-center"
-                  style="width: 150px; height: 150px;">
-                <img src="{{ asset($image->image) }}" class="img-fluid" alt="{{ $image->image_alt }}">
+              <div class="position-relative">
+                <img src="{{ asset($image->image) }}" alt="{{ $image->image_alt }}" class="border rounded" 
+                    style="width:150px; height:150px; object-fit:cover;">
+                {{-- 削除ボタン（任意） --}}
+                <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0"
+                        style="transform: translate(30%, -30%);"
+                        onclick="confirm('削除しますか？') ? this.closest('div').remove() : ''">
+                  ×
+                </button>
               </div>
             @endforeach
           @else
-            {{-- 画像がない場合のダミー --}}
-            <div class="bg-light border d-flex justify-content-center align-items-center"
-                style="width: 150px; height: 150px;">
+            {{-- 画像が1枚も登録されていない場合 --}}
+            <div class="border d-flex justify-content-center align-items-center bg-light" 
+                style="width:150px; height:150px;">
               <i class="fa fa-picture-o fa-3x text-muted"></i>
             </div>
           @endif
 
           {{-- 画像追加ボタン --}}
           <div>
-            <label class="btn btn-outline-secondary mb-0">
+            <label class="btn btn-outline-secondary">
               <i class="fa fa-plus"></i>
-              <input type="file" name="images[]" multiple hidden>
+              <input type="file" name="images[]" multiple hidden onchange="previewImages(event)">
             </label>
           </div>
 
         </div>
       </div>
+
+      {{-- 即時プレビュー用のJS --}}
+      <script>
+      function previewImages(event) {
+        const container = event.target.closest('.col-md-10');
+        Array.from(event.target.files).forEach(file => {
+          const reader = new FileReader();
+          reader.onload = e => {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'border rounded';
+            img.style = 'width:150px; height:150px; object-fit:cover; margin-right:10px;';
+            container.insertBefore(img, container.querySelector('div:last-child'));
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      </script>
+
 
       <div class="row mb-3">
         <label class="col-md-2 col-form-label">メモ</label>
