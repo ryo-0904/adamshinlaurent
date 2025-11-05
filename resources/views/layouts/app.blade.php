@@ -20,6 +20,12 @@
         <a href="#" class="nav-link d-inline-block">ウィメンズ</a>
         <a href="#" class="nav-link d-inline-block">メンズ</a>
       </div>
+      <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button type="submit" class="text-sm text-gray-700 hover:text-black">
+              ログアウト
+          </button>
+      </form>
       <div>
         @auth
           <a href="{{ url('/mypage') }}" class="btn btn-outline-dark btn-sm">マイページ</a>
