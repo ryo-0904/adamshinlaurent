@@ -29,7 +29,7 @@
         <a class="nav-link" href="#">ストアを探す</a>
       </li>
       <li class="nav-item mx-2">
-        <a class="nav-link" href="#">サインイン</a>
+        <a class="nav-link" href="login">サインイン</a>
       </li>
       <li class="nav-item mx-2">
         <form class="form-inline">
