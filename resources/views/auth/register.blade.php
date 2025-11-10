@@ -5,6 +5,16 @@
   <!-- タイトル -->
   <h2 class="text-center mb-3 fw-semibold">アカウント作成</h2>
 
+  @if ($errors->any())
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
+
   <p class="text-center text-muted mb-5">
     より迅速なチェックアウト体験をお楽しみいただき、すべての個人情報を専用アカウントで管理してください。
   </p>
@@ -33,7 +43,7 @@
     <!-- 性別 -->
     <div class="mb-4">
       <label class="form-label fw-semibold">性別 <span class="text-danger">*</span></label>
-      <select name="gender" class="form-select" required>
+      <select name="sex" class="form-select" required>
         <option value="">選択してください</option>
         <option value="male">男性</option>
         <option value="female">女性</option>
@@ -49,14 +59,14 @@
       </div>
       <div class="col">
         <label class="form-label fw-semibold">姓 <span class="text-danger">*</span></label>
-        <input type="text" name="last_name" class="form-control" required>
+        <input type="text" name="family_name" class="form-control" required>
       </div>
     </div>
 
     <!-- 生年月日 -->
     <div class="mb-4">
       <label class="form-label fw-semibold">生年月日 <span class="text-danger">*</span></label>
-      <input type="date" name="birth_date" class="form-control" required>
+      <input type="date" name="date_of_birth" class="form-control" required>
     </div>
 
     <!-- 国 -->

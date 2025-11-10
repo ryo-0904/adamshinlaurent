@@ -7,35 +7,20 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+  <!-- Fonts -->
+    <link rel="dns-prefetch" href="//fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
+  <!-- CSS読み込み -->
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="bg-light text-dark">
 
   {{-- 共通ヘッダー --}}
-  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="/">AdamShinLaurent</a>
-      <div>
-        <a href="{{ route('items.index') }}" class="nav-link d-inline-block">アイテム</a>
-        <a href="#" class="nav-link d-inline-block">ウィメンズ</a>
-        <a href="#" class="nav-link d-inline-block">メンズ</a>
-      </div>
-      <form method="POST" action="{{ route('logout') }}">
-          @csrf
-          <button type="submit" class="text-sm text-gray-700 hover:text-black">
-              ログアウト
-          </button>
-      </form>
-      <div>
-        @auth
-          <a href="{{ url('/mypage') }}" class="btn btn-outline-dark btn-sm">マイページ</a>
-        @else
-          <a href="{{ route('login') }}" class="btn btn-outline-dark btn-sm me-2">サインイン</a>
-          <a href="{{ route('register') }}" class="btn btn-dark btn-sm">登録</a>
-        @endauth
-      </div>
-    </div>
-  </nav>
+  @include('layouts.user_header')
 
   {{-- メイン --}}
   <main class="py-5">

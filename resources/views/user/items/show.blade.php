@@ -32,14 +32,15 @@
       <h4 class="mb-1">{{ $item->name }}</h4>
       <p class="text-muted mb-4">{{ $item->formatted_sales_price }}</p>
 
-      <form action="#" method="post">
+      <form action="{{ route('cart.store') }}" method="POST">
         @csrf
+        <input type="hidden" name="item_id" value="{{ $item->id }}">
 
         {{-- カラー --}}
         <div class="mb-3">
           <label class="form-label">カラー</label>
-          <select name="color_id" class="form-select">
-            @forelse(($colors ?? []) as $color)
+          <select name="color_id" class="form-select" required>
+            @forelse($colors as $color)
               <option value="{{ $color->id }}">{{ $color->name }}</option>
             @endforeach
           </select>
@@ -51,20 +52,33 @@
           <a href="#" class="small text-decoration-none">サイズガイド</a>
         </div>
         <div class="mb-3">
-          <select name="size_id" class="form-select">
-            @forelse(($sizes ?? []) as $size)
+          <select name="size_id" class="form-select" required>
+            @forelse($sizes as $size)
               <option value="{{ $size->id }}">{{ $size->name }}</option>
             @endforeach
           </select>
         </div>
-
+        {{-- 数量 --}}
+        <div class="mb-3">
+          <label class="form-label mb-0">数量</label>
+          <div class="mb-4">
+            <input type="number" name="carts_quantity" class="form-control" value="1" min="1" required>
+          </div>
+        </div>
         {{-- アイテム詳細（読み取り専用） --}}
         <div class="mb-4">
           <label class="form-label">アイテム詳細</label>
           <textarea class="form-control" rows="6" readonly>{{ $item->description }}</textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100">購入する</button>
+        {{-- カートボタン --}}
+        @auth
+          <button type="submit" class="btn btn-dark w-100 py-2">カートに追加する</button>
+        @else
+          <a href="{{ route('login') }}" class="btn btn-outline-dark w-100 py-2">
+            ログインして購入する
+          </a>
+        @endauth
       </form>
 
       {{-- 下部リンク --}}

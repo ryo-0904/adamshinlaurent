@@ -105,7 +105,6 @@ class ItemsController extends Controller
                 foreach ($request->file('images') as $index => $imageFile) {
                     $filename = time() . '_' . $index . '_' . $imageFile->getClientOriginalName();
                     $imageFile->move(public_path('images'), $filename);
-
                     ItemImage::create([
                         'item_id' => $item->id,
                         'image' => 'images/' . $filename,

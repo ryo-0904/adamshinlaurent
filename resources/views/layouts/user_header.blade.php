@@ -28,9 +28,26 @@
       <li class="nav-item mx-2">
         <a class="nav-link" href="#">ストアを探す</a>
       </li>
-      <li class="nav-item mx-2">
-        <a class="nav-link" href="login">サインイン</a>
-      </li>
+
+      {{-- 未ログイン時 --}}
+      @guest
+        <li class="nav-item mx-2">
+          <a class="nav-link" href="{{ route('login') }}">サインイン</a>
+        </li>
+      @endguest
+
+      {{-- ログイン時 --}}
+      @auth
+        <li class="nav-item mx-2">
+          <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-link nav-link" style="padding: 0; border: none; background: none;">
+              ログアウト
+            </button>
+          </form>
+        </li>
+      @endauth
+      
       <li class="nav-item mx-2">
         <form class="form-inline">
           <div class="input-group">
@@ -44,7 +61,7 @@
         </form>
       </li>
       <li class="nav-item mx-2">
-        <a class="nav-link" href="#"><i class="fa fa-shopping-bag fa-lg"></i></a>
+        <a class="nav-link" href="{{ url('cart') }}"><i class="fa fa-shopping-bag fa-lg"></i></a>
       </li>
     </ul>
 
