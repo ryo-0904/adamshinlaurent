@@ -43,7 +43,7 @@
 
   @if($carts->count())
     <div class="text-center mt-4">
-      <a href="{{ route('items.index')}}" class="btn btn-dark px-5 py-2 me-3">購入に進む</a>
+      <a href="{{ route('orders.confirm')}}" class="btn btn-dark px-5 py-2 me-3">購入に進む</a>
       <a href="{{ route('items.index') }}" class="btn btn-outline-secondary px-5 py-2">買い物に戻る</a>
     </div>
   @endif

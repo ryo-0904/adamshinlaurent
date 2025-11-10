@@ -41,4 +41,9 @@ class Cart extends Model
         return $this->belongsTo(ItemOption::class, 'item_option_id')
             ->with(['color', 'size']);
     }
+    
+    public function itemOption()
+    {
+        return $this->belongsTo(ItemOption::class);
+    }
 }
