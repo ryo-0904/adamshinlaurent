@@ -19,6 +19,8 @@ class OrdersController extends Controller
         $carts = Cart::with(['item', 'itemOption'])
             ->where('user_id', $user->id)
             ->get();
+
+        $total = $carts->sum(fn($cart) => $cart->itemOption->price * $cart->carts_quantity);
         return view('user.orders.confirm', compact('user', 'carts', 'total'));
     }
 
