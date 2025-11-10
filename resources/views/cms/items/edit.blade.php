@@ -8,7 +8,15 @@
     <i class="fa fa-lock fa-lg me-2 text-secondary"></i>
     <h2 class="mb-0">{{ isset($item) ? '商品編集画面' : '商品登録画面' }}</h2>
   </div>
-
+@if ($errors->any())
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
   <!-- 入力フォーム -->
   <form method="POST" action="{{ isset($item) ? route('cms.items.update', $item->id) : route('cms.items.store') }}" enctype="multipart/form-data">
     @csrf

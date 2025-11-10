@@ -10,6 +10,14 @@ class ItemOption extends Model
     use HasFactory;
 
     protected $table = 'item_options';
+    protected $fillable = [
+        'item_id',
+        'color_id',
+        'size_id',
+        'item_quantity',
+        'is_displayable',
+        'display_order',
+    ];
 
     public function color()
     {
