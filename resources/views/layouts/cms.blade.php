@@ -16,7 +16,7 @@
   {{-- ヘッダー --}}
   @include('layouts.cms_header')
 
-  <div class="d-flex">
+  <div class="cms-wrapper">
     {{-- サイドバー --}}
     @include('layouts.cms_sidebar')
 

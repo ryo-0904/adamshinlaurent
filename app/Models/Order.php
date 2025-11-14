@@ -18,6 +18,7 @@ class Order extends Model
         'first_name',
         'before_tax_purchase_price',
         'purchase_price',
+        'memo'
     ];
 
     /**
@@ -59,4 +60,5 @@ class Order extends Model
     {
         return $this->details->sum(fn($detail) => $detail->purchase_price * $detail->order_quantity);
     }
+
 }

@@ -11,7 +11,6 @@ class OrdersStatus extends Model
 
     protected $fillable = [
         'name',
-        'display_name',
     ];
 
     /**
