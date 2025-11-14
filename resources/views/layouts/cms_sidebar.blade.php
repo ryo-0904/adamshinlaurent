@@ -14,7 +14,7 @@
     </li>
     <li class="nav-item mb-2">
       <a href="{{ url('cms/orders') }}" class="nav-link text-white">
-        <i class="fa fa-shopping-cart me-2"></i> 注文管理
+        <i class="fa fa-shopping-cart me-2"></i> 購入管理
       </a>
     </li>
     <!-- <li class="nav-item mb-2">

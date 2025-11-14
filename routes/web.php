@@ -7,8 +7,10 @@ use App\Http\Controllers\User\TopController;
 use App\Http\Controllers\User\ItemsController;
 use App\Http\Controllers\User\OrdersController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Cms\TopController as CmsTopController;;
 use App\Http\Controllers\Cms\ItemsController as CmsItemsController;
+use App\Http\Controllers\Cms\OrdersController as CmsOrdersController;
+use App\Http\Controllers\Cms\TopController as CmsTopController;;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -54,7 +56,7 @@ Route::middleware('auth')->group(function () {
 
 });
 
-Route::get('/', [App\Http\Controllers\User\TopController::class, 'index'])->name('top');
+Route::get('/', [TopController::class, 'index'])->name('top');
 Route::prefix('items')->name('items.')->group(function () {
     Route::get('/', [ItemsController::class, 'index'])->name('index');
     Route::get('/{id}', [ItemsController::class, 'show'])->name('show');
@@ -62,7 +64,11 @@ Route::prefix('items')->name('items.')->group(function () {
 
 
 Route::prefix('cms')->name('cms.')->group(function () {
-    Route::get('/', [CmsTopController::class, 'index'])->name('cms.top');
+
+    // ===== cmsトップ画面 =====
+    Route::get('/', [CmsTopController::class, 'index'])->name('top');
+
+    // ===== cms商品画面 =====
     Route::prefix('items')->name('items.')->group(function () {
         Route::get('/', [CmsItemsController::class, 'index'])->name('index');
         Route::get('/create', [CmsItemsController::class, 'create'])->name('create');
@@ -71,6 +77,14 @@ Route::prefix('cms')->name('cms.')->group(function () {
         Route::put('/{id}', [CmsItemsController::class, 'update'])->name('update');
         Route::delete('/{id}', [CmsItemsController::class, 'destroy'])->name('destroy');
     });
+
+    // ===== cms商品画面 =====
+    Route::prefix('orders')->name('orders.')->group(function () {
+        Route::get('/', [CmsOrdersController::class, 'index'])->name('index');
+        Route::get('/{order}/edit', [CmsOrdersController::class, 'edit'])->name('edit');
+        Route::put('/{order}', [CmsOrdersController::class, 'update'])->name('update');
+    });
+
 });
 
 

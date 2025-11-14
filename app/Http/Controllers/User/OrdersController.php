@@ -47,6 +47,8 @@ class OrdersController extends Controller
                 'before_tax_purchase_price' => $beforeTaxTotal,
                 'purchase_price' => $total,
             ]);
+            
+            /** @var \App\Models\Cart $cart */
 
             foreach ($carts as $cart) {
                 OrderDetail::create([
