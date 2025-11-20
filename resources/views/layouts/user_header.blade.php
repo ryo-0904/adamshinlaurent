@@ -26,8 +26,7 @@
         <a class="nav-link" href="{{ url('abouts') }}">about</a>
       </li>
       <li class="nav-item mx-2">
-        {{--<a class="nav-link" href="#">ストアを探す</a>--}}
-        <a class="nav-link" href="#">ストアを探さない</a>
+        <a class="nav-link" href="{{ route('contacts.show') }}">問い合わせ</a>
       </li>
 
       {{-- 未ログイン時 --}}
