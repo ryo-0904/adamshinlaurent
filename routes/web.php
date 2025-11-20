@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\CartsController;
+use App\Http\Controllers\User\ContactsController;
 use App\Http\Controllers\User\TopController;
 use App\Http\Controllers\User\ItemsController;
 use App\Http\Controllers\User\OrdersController;
@@ -61,6 +62,14 @@ Route::prefix('items')->name('items.')->group(function () {
     Route::get('/', [ItemsController::class, 'index'])->name('index');
     Route::get('/{id}', [ItemsController::class, 'show'])->name('show');
 });
+
+Route::prefix('contacts')->name('contacts.')->group(function () {
+    Route::get('/', [ContactsController::class, 'show'])->name('show');
+    Route::post('/confirm', [ContactsController::class, 'confirm'])->name('confirm');
+    Route::post('/send', [ContactsController::class, 'send'])->name('send');
+});
+
+
 
 
 Route::prefix('cms')->name('cms.')->group(function () {
