@@ -5,14 +5,31 @@
   width: auto;
 }
 
-@media (max-width: 1200px) { /* タブレット以下 */
+@media (max-width: 1400px) { /* 1400以下 */
+  .logo-img {
+    max-height: 30px;
+  }
+}
+@media (max-width: 1200px) { /* 1200以下 */
   .logo-img {
     max-height: 20px;
   }
 }
 
-@media (max-width: 575px) { /* スマホ */
-  .logo-img {
-    max-height: 20px;
+@media (max-width: 991px) {
+  .brand-sp {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;     /* navbarの通常の高さ内に収まるように */
+    bottom: 0;
+    margin: auto;   /* 垂直方向のセンタリングは navbar の line-height に任せる */
   }
+}
+
+.brand-pc { display: block; }
+.brand-sp { display: none; }
+
+@media (max-width: 991px) {
+  .brand-pc { display: none; }
+  .brand-sp { display: block; }
 }
